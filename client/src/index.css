@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base-50 text-base-900 antialiased;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-lg {
+    @apply px-6 py-3.5 text-base;
+  }
+  .btn-md {
+    @apply px-4 py-2.5 text-sm;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-teal {
+    @apply bg-teal-600 text-white hover:bg-teal-700 focus-visible:ring-teal-600;
+  }
+  .btn-safe {
+    @apply bg-safe-600 text-white hover:bg-safe-700 focus-visible:ring-safe-600;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-base-700 hover:bg-base-100 focus-visible:ring-base-300;
+  }
+  .btn-alert {
+    @apply bg-alert-600 text-white hover:bg-alert-700 focus-visible:ring-alert-600;
+  }
+  .btn-primary {
+    @apply bg-base-800 text-white hover:bg-base-900 focus-visible:ring-base-800;
+  }
+  .btn-outline {
+    @apply border border-base-300 bg-white text-base-800 hover:bg-base-100 focus-visible:ring-base-400;
+  }
+  .input {
+    @apply w-full rounded-lg border border-base-300 bg-white px-3 py-2.5 text-sm text-base-900 placeholder-base-400 focus:border-base-500 focus:outline-none focus:ring-2 focus:ring-base-200;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-base-700;
+  }
+  .card {
+    @apply rounded-xl border border-base-200 bg-white shadow-sm;
+  }
+}
+
+/* AI walkie-talkie waveform — animated bars while the assistant listens. */
+@keyframes suraksha-wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.waveform {
+  animation: suraksha-wave 0.7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* --- Phone-style call screen (CallPage) --- */
+@keyframes call-ring-pulse {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.call-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9rem;
+  height: 9rem;
+  margin: -4.5rem 0 0 -4.5rem;
+  border-radius: 9999px;
+  border: 3px solid rgba(220, 38, 38, 0.55);
+  pointer-events: none;
+  animation: call-ring-pulse 2.2s ease-out infinite;
+}
+.call-ring-1 { animation-delay: 0s; }
+.call-ring-2 { animation-delay: 0.55s; }
+.call-ring-3 { animation-delay: 1.1s; }
+
+@keyframes call-ai-wave {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.12) rotate(180deg); opacity: 0.45; }
+}
+.call-ai-wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10rem;
+  height: 10rem;
+  margin: -5rem 0 0 -5rem;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0 40deg, rgba(59, 130, 246, 0.35) 60deg 100deg, transparent 120deg 220deg, rgba(59, 130, 246, 0.35) 240deg 280deg, transparent 300deg);
+  pointer-events: none;
+  animation: call-ai-wave 1.4s linear infinite;
+}
+
+@keyframes call-mic-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  50% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+}
+.call-mic-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8rem;
+  height: 8rem;
+  margin: -4rem 0 0 -4rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(37, 99, 235, 0.5);
+  pointer-events: none;
+  animation: call-mic-glow 1s ease-out infinite;
+}
+
+@keyframes think-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.think-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.think-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #2563eb;
+  animation: think-dot 1.2s ease-in-out infinite;
+}
+.think-dots span:nth-child(2) { animation-delay: 0.15s; }
+.think-dots span:nth-child(3) { animation-delay: 0.3s; }
