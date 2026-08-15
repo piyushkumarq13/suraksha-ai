@@ -1,0 +1,42 @@
+# Render Blueprint — single Web Service serving both the API and the built
+# React client from the same Express server. No CORS/socket config needed.
+#
+# To use: create a new Blueprint (render.yaml) in your Render dashboard, or
+# push this repo to GitHub and connect it — Render will detect this file.
+services:
+  - type: web
+    name: suraksha-ai
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # The public origin Render gives you, e.g. https://suraksha-ai.onrender.com
+      # Used for CORS + Socket.IO. Set after the first deploy, then Redeploy.
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DEV_MODE
+        value: "true"
+      - key: GROQ_API_KEY
+        sync: false
+      # Turso database (remote, shared across deploys)
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      # Seed / demo login credentials
+      - key: SEED_DISTRICT_EMAIL
+        sync: false
+      - key: SEED_DISTRICT_PASSWORD
+        sync: false
+      - key: SEED_NGO_PASSWORD
+        sync: false

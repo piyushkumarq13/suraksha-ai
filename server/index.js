@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import http from 'node:http';
 import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { Server } from 'socket.io';
@@ -28,6 +30,25 @@ app.use('/api/public', publicRoutes);
 app.use('/api/disasters', disasterRoutes);
 app.use('/api/ngo', ngoRoutes);
 app.use('/api/district', districtRoutes);
+
+// --- Serve the built React client (single-service deploy, e.g. Render) ---
+// The client calls /api, /socket.io and /uploads with relative paths, so when
+// Express serves the production build from the same origin everything works
+// with no CORS and no extra env vars.
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CLIENT_DIST = path.join(__dirname, '..', 'client', 'dist');
+if (fs.existsSync(CLIENT_DIST)) {
+  app.use(express.static(CLIENT_DIST));
+  // SPA fallback: any non-API GET returns index.html so client-side routes work.
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/socket.io') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    res.sendFile(path.join(CLIENT_DIST, 'index.html'));
+  });
+} else {
+  console.warn('[static] client/dist not found — only API is being served (run the client build first).');
+}
 
 // Central error handler
 app.use((err, _req, res, _next) => {
